@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Tellframe: a clapperboard that is also a speech bubble">
+  <rect width="128" height="128" rx="28" fill="#0a0c0b"/>
+  <defs><clipPath id="f"><rect x="20" y="22" width="88" height="18" rx="5"/></clipPath></defs>
+  <g transform="rotate(-13 22 44)"><g clip-path="url(#f)"><rect x="20" y="22" width="88" height="18" fill="#f2f5ec"/><path d="M24 40l10-18h12l-10 18Z" fill="#ff6b57"/><path d="M47 40l10-18h12l-10 18Z" fill="#ffb547"/><path d="M70 40l10-18h12l-10 18Z" fill="#5fe0d2"/><path d="M93 40l10-18h12l-10 18Z" fill="#a78bfa"/></g></g>
+  <path d="M20 48h88v36a13 13 0 0 1-13 13H56L36 113a2.500 2.500 0 0 1-4-2V97a12.500 12.500 0 0 1-12-13Z" fill="#b6ff4a"/>
+  <path d="M55 60v26a3 3 0 0 0 4.600 2.500L80 75.500a3 3 0 0 0 0-5L59.600 57.500A3 3 0 0 0 55 60Z" fill="#0a0c0b"/>
+</svg>

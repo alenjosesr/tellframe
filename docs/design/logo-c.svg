@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Tellframe: a typed prompt inside camera corners">
+  <rect width="128" height="128" rx="28" fill="#0a0c0b"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 36V26a8 8 0 0 1 8-8h10M80 18h10a8 8 0 0 1 8 8v10M98 92v10a8 8 0 0 1-8 8H80M48 110H38a8 8 0 0 1-8-8V92" stroke="#5fe0d2" stroke-width="9"/>
+    <path d="M46 46l20 18-20 18" stroke="#b6ff4a" stroke-width="12"/>
+    <path d="M74 83h9" stroke="#b6ff4a" stroke-width="12"/>
+  </g>
+</svg>

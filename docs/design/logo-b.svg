@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Tellframe: a vertical video that is also a speech bubble">
+  <rect width="128" height="128" rx="28" fill="#0a0c0b"/>
+  <path d="M46 12h42a14 14 0 0 1 14 14v62a14 14 0 0 1-14 14H62L36 120a2.500 2.500 0 0 1-4-2V26a14 14 0 0 1 14-14Z" fill="#b6ff4a"/>
+  <path d="M53 38.500v37a4 4 0 0 0 6.100 3.400l29.500-18.500a4 4 0 0 0 0-6.800L59.100 35.100a4 4 0 0 0-6.100 3.400Z" fill="#0a0c0b"/>
+</svg>
