@@ -1,0 +1,121 @@
+---
+title: "Your first video"
+description: "From an empty folder to a finished MP4, in six steps."
+---
+
+import { Image } from 'astro:assets';
+import { Aside, FileTree, LinkCard } from '@astrojs/starlight/components';
+import sheet from '../../assets/frame-sheet.webp';
+import mistake from '../../assets/before-after.webp';
+
+You need [Node 22 or newer](https://nodejs.org), about 1.5 GB of free space, and an AI
+coding tool such as Claude Code. You don't need to know how to code.
+
+## 1. Get your copy
+
+```bash
+git clone https://github.com/alenjosesr/tellframe.git my-videos
+cd my-videos
+npm install
+```
+
+Open `brand.json` and put in your name, handle and website. Then open the folder in
+your AI tool. If it's not Claude Code, look at
+[Set up your AI tool](/tellframe/ai-tools/) first.
+
+<Aside type="tip" title="See a finished one first">
+	`npm run render -- why-the-sky-is-blue 60` makes the example video. You'll find it in
+	`videos/why-the-sky-is-blue/out/`. The first time, it also downloads a small browser
+	that draws the frames, about 140 MB.
+</Aside>
+
+## 2. Agree on the plan
+
+Say what the video is about and who it's for:
+
+```text title="Say this to your AI tool"
+Make a 20-second video about why cats purr. It's for curious people, not experts.
+Show me the storyboard before you build anything.
+```
+
+It writes two short files and shows you the plan:
+
+- `context.md`: each fact, with the page it came from
+- `storyboard.md`: what is on screen, second by second
+
+Read the first row of the storyboard twice. That's the hook, and it decides if people
+keep watching. Good things to say now:
+
+```text title="If the plan isn't right yet"
+The hook is boring. Give me three others: a question, a surprise, and a number.
+```
+
+```text
+Scene 3 is only words. What could we show instead?
+```
+
+## 3. Let it build
+
+Say yes and it builds one scene at a time. To watch it grow, run this in a second
+terminal:
+
+```bash
+npm run dev
+```
+
+## 4. Look at the frames
+
+Before rendering, the agent saves frames as a sheet and looks at them:
+
+<div class="tf-picture"><Image src={sheet} alt="A sheet of four frames from the example video, each with its frame number and time" /></div>
+
+It also measures the words, and lists any that are cut off, covered, or hidden by the
+apps' buttons. This one is a real mistake from the example video:
+
+<div class="tf-picture"><Image src={mistake} alt="Before: a green box touches the bottom of a line of text. After: there is space between them." /></div>
+
+Look at the sheets yourself too. The checks find what's broken, not what's ugly. Use the
+frame number to say what you mean:
+
+```text
+Frame 330: the labels are too small to read on a phone. Make them bigger.
+```
+
+## 5. Render it
+
+```bash
+npm run render -- why-cats-purr 60
+```
+
+`60` is the frame used as the cover. If something still needs fixing, it says so and
+stops. The video and cover are in `videos/why-cats-purr/out/`.
+
+## 6. Post it
+
+Watch it once on your phone with sound, and once without. Then ask:
+
+```text
+Write the title, caption and hashtags.
+```
+
+They go in `post.md`. YouTube, Instagram and TikTok each have rules about labelling
+content made with AI, so check the current ones when you upload.
+
+## What's in the folder
+
+<FileTree>
+
+- brand.json your name, handle, website and theme
+- AGENTS.md the rules every AI tool follows
+- videos/
+  - why-the-sky-is-blue/ the example
+    - context.md facts and sources
+    - storyboard.md what happens when
+    - scenes/ one file per scene
+    - out/ your finished videos
+- shared/ themes and scene parts
+- scripts/ the commands
+
+</FileTree>
+
+<LinkCard title="Add a voice" href="/tellframe/voice-and-music/" description="Free, on your own computer." />
