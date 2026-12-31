@@ -1,0 +1,11 @@
+{
+  "voice": "af_heart",
+  "speed": 1.05,
+  "lines": [
+    {"at": 6, "until": 88, "text": "Why is the sky blue?"},
+    {"at": 98, "until": 206, "text": "Sunlight looks white, but it's every colour at once."},
+    {"at": 218, "until": 356, "text": "Air scatters blue the most, because blue light has shorter waves."},
+    {"at": 366, "until": 476, "text": "At sunset, light crosses more air, so the reds get through."},
+    {"at": 492, "until": 590, "text": "So a blue sky is just sunlight, bouncing around."}
+  ]
+}
