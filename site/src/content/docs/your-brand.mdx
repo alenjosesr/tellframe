@@ -1,0 +1,90 @@
+---
+title: "Your own brand"
+description: "Your name, your colours and your own scene parts."
+---
+
+import { Image } from 'astro:assets';
+import { Aside } from '@astrojs/starlight/components';
+import night from '../../assets/themes/night.jpg';
+import paper from '../../assets/themes/paper.jpg';
+import signal from '../../assets/themes/signal.jpg';
+
+## Name and theme
+
+Everything starts in one small file:
+
+```json title="brand.json"
+{
+  "name": "Your Studio",
+  "handle": "@yourhandle",
+  "website": "example.com",
+  "theme": "night"
+}
+```
+
+Your handle is at the top of every video, and your handle and website are on the last
+scene. `theme` is one of these:
+
+<div class="tf-themes not-content">
+	<figure><Image src={night} alt="The night theme: dark blue with yellow" /><figcaption>night</figcaption></figure>
+	<figure><Image src={signal} alt="The signal theme: near black with bright green" /><figcaption>signal</figcaption></figure>
+	<figure><Image src={paper} alt="The paper theme: cream with dark red" /><figcaption>paper</figcaption></figure>
+</div>
+
+To try one without changing the file:
+
+```bash
+npm run stills -- why-the-sky-is-blue --theme=paper
+```
+
+## Your own colours
+
+Add a theme to `shared/themes.ts`, or ask for it:
+
+```text
+Add a theme called "ocean" with these colours: #0b2545, #13a89e, #ffffff.
+Show me the example video in it, and check that all the text is easy to read.
+```
+
+Each colour has a job:
+
+| Name | Use |
+|---|---|
+| `bg`, `surface`, `rule` | Background, boxes, thin lines |
+| `ink`, `text`, `muted` | Headlines, normal text, small notes |
+| `accent` | The one thing that matters in a scene |
+| `onAccent` | Words on top of a coloured box |
+| `second`, `third` | Other things that need a colour |
+| `warn` | Mistakes and danger only |
+| `glow` | How strong the soft light in the background is, from 0 to 1 |
+
+<Aside type="note" title="Some colours should never change">
+	The rainbow in the example stays the same in every theme, because it's what the video
+	explains. Lines like that end with `// colour is part of the story`, so the check
+	leaves them alone.
+</Aside>
+
+## Your own font
+
+1. Put a `.woff2` file in `shared/assets/fonts/`, with its licence.
+2. Add it to the list in `shared/fonts.ts`.
+3. Use its name in `font`, in `shared/theme.ts`.
+
+Then run `npm run stills`. A wider font can push words off the screen, and that's what it
+checks.
+
+## Scene parts
+
+Your agent builds scenes from these, all in `shared/components/`:
+
+| Part | What it is |
+|---|---|
+| `Headline`, `Tag` | Big words that slide in, and the small label above them |
+| `Panel`, `Trace` | A window with a title, and rows that appear one by one |
+| `Node` | A box with an icon, for diagrams |
+| `Stamp`, `Cursor`, `Shockwave` | A label that lands, a pointer with a name, and a flash on the beat |
+| `Backdrop`, `TopBar`, `EndCard` | The background, your handle, and the last scene |
+| `Sound` | Music, effects and voice together |
+
+Did you make something you'll want again? Ask your agent to move it to
+`shared/components/`, so every video can use it.
