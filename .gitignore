@@ -9,3 +9,6 @@ videos/*/assets/audio/score.wav
 # Local secrets
 .env
 .voice-cache/
+# Documentation site
+site/dist/
+site/.astro/

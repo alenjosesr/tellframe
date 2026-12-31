@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Tellframe: coloured frames fanning out behind a talking video">
+  <rect width="128" height="128" rx="28" fill="#0a0c0b"/>
+  <rect x="34" y="20" width="50" height="76" rx="11" fill="#ff6b57" transform="rotate(30 46 104)"/>
+  <rect x="34" y="20" width="50" height="76" rx="11" fill="#ffb547" transform="rotate(20 46 104)"/>
+  <rect x="34" y="20" width="50" height="76" rx="11" fill="#5fe0d2" transform="rotate(10 46 104)"/>
+  <path d="M35 20h32a12 12 0 0 1 12 12v52a12 12 0 0 1-12 12H48L28 112a3 3 0 0 1-5-2.300V32a12 12 0 0 1 12-12Z" fill="#b6ff4a" stroke="#0a0c0b" stroke-width="4"/>
+  <path d="M41 44.500v27a3 3 0 0 0 4.600 2.500l21-13.500a3 3 0 0 0 0-5L45.600 42A3 3 0 0 0 41 44.500Z" fill="#0a0c0b"/>
+</svg>
