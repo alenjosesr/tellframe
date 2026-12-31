@@ -1,0 +1,16 @@
+---
+/** Short samples from public/audio/. <Sounds items={[['bright', 'bright']]} /> takes [label, file] pairs. */
+interface Props {
+	items: [label: string, file: string][];
+}
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<div class="tf-sounds not-content">
+	{Astro.props.items.map(([label, file]) => (
+		<div>
+			<span>{label}</span>
+			<audio controls preload="none" src={`${base}/audio/${file}.mp3`} aria-label={`Sample: ${label}`} />
+		</div>
+	))}
+</div>

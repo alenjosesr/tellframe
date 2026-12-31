@@ -1,0 +1,109 @@
+---
+title: "Voice and music"
+description: "Choose the music, add a free voice, and make subtitles."
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Sounds from '../../components/Sounds.astro';
+
+## Music
+
+Music is made by code on your computer, so there's no licence to buy. Pick one of three
+moods:
+
+<Sounds items={[['bright', 'bright'], ['calm', 'calm'], ['tense', 'tense']]} />
+
+Each video sets its own in `score.mjs`:
+
+```js title="videos/why-cats-purr/score.mjs"
+writeScore(import.meta.url, {seconds: 20, drop: 3, mood: 'calm'});
+```
+
+- `seconds` is the length of the video. The check tells you if they don't match.
+- `drop` is when the beat starts. The end of the hook is a good place.
+
+The music is made again by itself after you change this file.
+
+To use your own track instead, put it in the video's `assets/audio/` folder and ask your
+agent to play it. Make sure you're allowed to use it, and write its licence in
+`context.md`.
+
+## A free voice
+
+This is the voice in the example video:
+
+<Sounds items={[['af_heart', 'voice']]} />
+
+It's called [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) and runs on your computer,
+with no account. Install it once:
+
+```bash
+npm install kokoro-js@1.2.1
+```
+
+Then ask your agent:
+
+```text
+Add a voiceover. Say what the screen doesn't already say.
+```
+
+It writes `voiceover.json`, where each line has a start and an end:
+
+```json title="voiceover.json"
+{
+  "voice": "af_heart",
+  "speed": 1.05,
+  "lines": [
+    {"at": 6, "until": 88, "text": "Why is the sky blue?"}
+  ]
+}
+```
+
+`at` and `until` are frames, and 30 frames is one second. To make the voice:
+
+```bash
+npm run voice -- why-cats-purr
+```
+
+The first time, it downloads about 330 MB. If it says a line is `TOO LONG`, use fewer
+words. The music gets quieter under each line by itself.
+
+To hear another voice first, add its name. This saves a sample in `out/` and changes
+nothing else:
+
+```bash
+npm run voice -- why-cats-purr am_michael
+```
+
+## ElevenLabs
+
+If you have an [ElevenLabs](https://elevenlabs.io) account, you can use its voices.
+
+<Aside type="caution" title="This uses your paid credits">
+	Add `--dry-run` first. It's free, and shows how many characters it would use. Your agent
+	is told to do this and wait for your yes.
+</Aside>
+
+1. Run `npm install @elevenlabs/elevenlabs-js@2`.
+2. Create a file called `.env` with the line `ELEVENLABS_API_KEY=` and your key. Do this
+   yourself, and never paste the key into a chat. Git ignores this file.
+3. Try it:
+
+```bash
+npm run voice -- why-cats-purr --eleven --dry-run
+npm run voice -- why-cats-purr --eleven
+```
+
+That makes a sample. To keep it as the video's voice, add `"engine": "eleven"` to
+`voiceover.json`. Check your plan allows commercial use before you post.
+
+## Subtitles
+
+Many people watch without sound. After the voice is made:
+
+```bash
+npm run subtitles -- why-cats-purr
+```
+
+This writes an `.srt` file in `out/`, timed to the voice. On YouTube, upload it under
+**Subtitles**. Run it again whenever you change the voice.
