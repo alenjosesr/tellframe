@@ -1,0 +1,12 @@
+name: Something is broken
+description: A command fails, or a video looks wrong
+labels: [bug]
+body:
+  - type: textarea
+    attributes: {label: What happened, description: "The command you ran and what it printed. A frame helps if it looks wrong. Remove anything private."}
+    validations: {required: true}
+  - type: input
+    attributes: {label: System, placeholder: "Windows 11, Node 24"}
+    validations: {required: true}
+  - type: dropdown
+    attributes: {label: AI tool, options: [Claude Code, Codex, Cursor, Antigravity, Another one, None]}
