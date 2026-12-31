@@ -169,7 +169,7 @@ scripts/            the commands above
 ## <img src="docs/images/icons/construction.svg" width="30" align="top" alt=""> What it doesn't do
 
 - **It doesn't edit camera footage.** It makes animated videos from code. For cutting real footage, look at [HyperFrames](https://github.com/heygen-com/hyperframes).
-- **It doesn't generate realistic video** like Sora or Veo.
+- **It doesn't generate realistic video.** Every frame is drawn by code.
 - **It doesn't post for you.** You get the file, cover, subtitles and caption.
 - **The checks don't judge taste.** They find broken things. You decide if it's good.
 - **It isn't always free.** Your AI tool may cost money, and see the licence note below.
