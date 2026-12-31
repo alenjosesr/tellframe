@@ -1,0 +1,43 @@
+{
+  "name": "tellframe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A studio template for making Shorts and Reels with an AI coding agent.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "new": "node scripts/new-video.mjs",
+    "dev": "node scripts/dev.mjs",
+    "check": "node scripts/check.mjs",
+    "stills": "node scripts/stills.mjs",
+    "voice": "node scripts/voice.mjs",
+    "hear": "node scripts/hear.mjs",
+    "subtitles": "node scripts/subtitles.mjs",
+    "render": "node scripts/render.mjs",
+    "sound": "node scripts/make-sound.mjs",
+    "skills": "node scripts/sync-skills.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.552",
+    "@remotion/cli": "4.0.552",
+    "@remotion/media": "4.0.552",
+    "@remotion/renderer": "4.0.552",
+    "lucide-react": "1.97.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.552",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "typescript": "^7.1.2"
+  },
+  "overrides": {
+    "ws": "^8.23.4"
+  }
+}

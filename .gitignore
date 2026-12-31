@@ -1,0 +1,11 @@
+node_modules/
+.remotion/
+.DS_Store
+# Renders, frame sheets and voice samples
+videos/*/out/
+# Sound: made again by `npm run sound`, or by itself when it is missing
+shared/assets/audio/*.wav
+videos/*/assets/audio/score.wav
+# Local secrets
+.env
+.voice-cache/
