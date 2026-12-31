@@ -1,0 +1,60 @@
+---
+title: "What Tellframe is"
+description: "Tell your AI agent a topic, get a finished Short or Reel."
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import Diagram from '../../components/Diagram.astro';
+import Example from '../../components/Example.astro';
+
+**Tell your AI agent a topic and get a finished Short or Reel.** Tellframe is a
+folder you copy. Inside are ready-made scenes, music, and instructions that teach
+your agent to plan a video, build it, and check its own work.
+
+<Example />
+
+## How it works
+
+<Diagram name="how" caption="The two yellow arrows are yours. Nothing is built before you agree to the plan, and nothing is rendered before you've seen the frames." />
+
+Ask an AI for a whole video in one go and it has to guess everything at once.
+Tellframe breaks the job into steps, so you can correct a storyboard in one sentence
+instead of redoing a finished video.
+
+## What you get
+
+<CardGrid>
+	<Card title="It looks at its own frames" icon="magnifier">
+		It saves pictures of the video, looks for mistakes, and measures that no words
+		are cut off or covered. [Your first video](/tellframe/first-video/#4-look-at-the-frames)
+	</Card>
+	<Card title="Facts with sources" icon="approve-check-circle">
+		Each video lists where its facts come from. The check fails if a source is
+		missing. [Your first video](/tellframe/first-video/#2-agree-on-the-plan)
+	</Card>
+	<Card title="Voice and music" icon="seti:audio">
+		Music made by code, and an optional free voice that runs on your computer.
+		[Voice and music](/tellframe/voice-and-music/)
+	</Card>
+	<Card title="Your look" icon="pencil">
+		Three themes, your name and handle, or your own colours.
+		[Your own brand](/tellframe/your-brand/)
+	</Card>
+</CardGrid>
+
+## What it doesn't do
+
+- **Edit camera footage.** It makes animated videos from code.
+- **Create realistic video** like Sora or Veo.
+- **Post for you.** You get the video, cover, subtitles and caption.
+
+## What it costs
+
+Tellframe is free and open source. Two things around it may not be:
+
+- **Your AI tool** may need a paid plan.
+- **[Remotion](https://www.remotion.dev/docs/license)**, which draws the videos, is free
+  for individuals, non-profits and companies with up to 3 employees. Bigger companies
+  need a paid licence.
+
+<LinkCard title="Make your first video" href="/tellframe/first-video/" description="From an empty folder to an MP4." />
