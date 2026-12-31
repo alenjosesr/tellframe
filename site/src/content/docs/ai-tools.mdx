@@ -1,0 +1,83 @@
+---
+title: "Set up your AI tool"
+description: "Claude Code, Codex, Cursor and Antigravity."
+---
+
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+
+There's nothing to install for most tools. Open your Tellframe folder and start asking. The
+rules are in `AGENTS.md`, and the five skills are plain text files that these tools look
+for.
+
+<Tabs syncKey="tool">
+	<TabItem label="Claude Code">
+		**Used to build Tellframe.** Start it inside the folder:
+
+		```bash
+		claude
+		```
+
+		It reads `CLAUDE.md`, which points to `AGENTS.md`, and finds the skills in
+		`.claude/skills`. To start one yourself, type `/plan-video`.
+		[Claude Code's docs](https://code.claude.com/docs/en/overview)
+	</TabItem>
+	<TabItem label="Codex">
+		**Not tested yet.** Codex's docs say it reads `AGENTS.md` and finds skills in
+		`.agents/skills`, so it should work as it is.
+		[Codex's docs on skills](https://developers.openai.com/codex/skills)
+	</TabItem>
+	<TabItem label="Cursor">
+		**Not tested yet.** Open the folder and use the agent. Cursor's docs say it finds
+		skills in `.agents/skills`. It also looks in `.claude/skills`, so you may see each
+		skill twice. They're the same.
+		[Cursor's docs on skills](https://cursor.com/docs/skills)
+	</TabItem>
+	<TabItem label="Antigravity">
+		**Not tested yet.** Antigravity's docs say it finds skills in `.agents/skills`. We
+		couldn't confirm that it reads `AGENTS.md` by itself, so start each chat with "Read
+		AGENTS.md first."
+		[Antigravity's docs on skills](https://antigravity.google/docs/skills)
+	</TabItem>
+	<TabItem label="Another tool">
+		If it can edit files and run commands, it can probably use Tellframe. Start with:
+
+		```text
+		Read AGENTS.md first, then read the skill for each step before you start it.
+		```
+	</TabItem>
+</Tabs>
+
+<Aside type="tip" title="Choose a model that can see pictures">
+	The most useful step is looking at the frames. A model that only reads text can't do
+	that, so you'd have to check every sheet yourself.
+</Aside>
+
+## The five skills
+
+A skill is a short guide for one job. Your tool should pick the right one by itself. If it
+doesn't, name it: "Use the check-video skill."
+
+| Skill | What it does | Your part |
+|---|---|---|
+| `plan-video` | Finds the one idea, sources the facts, writes the storyboard | Approve the plan |
+| `build-scenes` | Builds the scenes, music and effects | |
+| `add-voice` | Writes and speaks the lines | Say if you want a voice |
+| `check-video` | Looks at the frames and fixes mistakes | Approve the frames |
+| `publish-video` | Renders, and writes the title and caption | Post it |
+
+## Teach it your taste
+
+When you've corrected the same thing twice, make it a rule:
+
+```text
+I keep asking for bigger labels. Add that to the build-scenes skill,
+then run npm run skills.
+```
+
+Edit the skills in `.agents/skills`. `npm run skills` copies them to `.claude/skills` for
+Claude Code.
+
+## Did it work for you?
+
+If you tried Codex, Cursor, Antigravity or something else,
+[tell us how it went](https://github.com/alenjosesr/tellframe/issues/new/choose).
