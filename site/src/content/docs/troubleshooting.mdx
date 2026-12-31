@@ -1,0 +1,100 @@
+---
+title: "Fix a problem"
+description: "What the messages mean, and what to do."
+---
+
+You can paste any message into your AI tool and ask it to fix it. This page is for when
+you'd like to know what's going on.
+
+## Setting up
+
+### npm install fails
+
+Run `node --version`. It must be 22 or higher. If it is, delete the `node_modules` folder
+and run `npm install` again.
+
+### The first render seems stuck
+
+It's downloading the browser that draws the frames, about 140 MB. It happens once.
+
+### On Linux, the browser doesn't start
+
+It may need some system packages. Remotion lists them in
+[its Linux guide](https://www.remotion.dev/docs/miscellaneous/linux-dependencies).
+
+### brand.json has a typing mistake
+
+Every line except the last needs a comma at the end, and every word needs quotes around
+it. Compare it with [the example](/tellframe/your-brand/#name-and-theme).
+
+## Checks
+
+### "Fix these first, or add --force to render anyway"
+
+`npm run render` runs the checks first. Fix what it lists. If you know what you're doing
+and want the video anyway, add `--force`.
+
+### "This row isn't finished" in context.md
+
+A fact has no source. Find one, or leave the fact out.
+
+### "Moves with CSS, which breaks in the render"
+
+Remotion draws each frame on its own, so normal web animations don't move in the final
+video. Ask your agent to use `useCurrentFrame()` instead.
+
+### "Is touched or covered by something"
+
+Something is drawn on top of words, or too close to them. The number in front is the
+frame. Open the sheet in `videos/<name>/out/stills/` and look at it.
+
+### "Is too low, under the app's caption"
+
+YouTube, Instagram and TikTok draw their own buttons and text over your video. Keep words
+out of the bottom fifth of the screen.
+
+## Voice and sound
+
+### "The voice is an add-on"
+
+[Install the free voice](/tellframe/voice-and-music/#a-free-voice) once, then try again.
+
+### "TOO LONG"
+
+The line takes longer to say than its scene lasts. Use fewer words, or make the scene
+longer.
+
+### "Changed since the voice was made"
+
+You edited the words after making the voice. Run `npm run voice` again, then
+`npm run subtitles`.
+
+### There's no voice in my video
+
+Check that the end of the video's `index.tsx` says `voiceover: true`, and that you didn't
+render with `--no-voice`.
+
+## The video
+
+### It looks different from what I imagined
+
+Go back one step. Ask for the storyboard again and change it there. That's faster than
+fixing a finished scene.
+
+### It takes a long time to render
+
+Close other heavy apps. While you're still changing things, use `npm run stills`, which
+draws only a few frames.
+
+### The file is too big to upload
+
+```bash
+npx remotion render why-cats-purr smaller.mp4 --crf=24
+```
+
+A higher number makes a smaller file. Above about 28 you start to see it.
+
+## Still stuck?
+
+[Open an issue](https://github.com/alenjosesr/tellframe/issues/new/choose) with the command
+you ran and what it said. Leave out anything private.
