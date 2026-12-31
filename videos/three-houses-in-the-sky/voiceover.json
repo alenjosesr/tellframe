@@ -1,0 +1,12 @@
+{
+  "voice": "af_heart",
+  "speed": 1.05,
+  "lines": [
+    {"at": 4, "until": 90, "text": "One cloud against three houses. Cloud wins."},
+    {"at": 98, "until": 192, "text": "A big one holds five hundred tonnes of water."},
+    {"at": 206, "until": 282, "text": "And it's hanging right over your head."},
+    {"at": 304, "until": 387, "text": "Take one cubic metre, and it's almost all air."},
+    {"at": 398, "until": 492, "text": "Tiny drops sink slowly, but rising air lifts them."},
+    {"at": 506, "until": 594, "text": "So it isn't light at all. It's just very spread out."}
+  ]
+}
